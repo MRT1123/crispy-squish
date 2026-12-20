@@ -492,6 +492,7 @@ function chibiBuildToy(o) {
   };
   return {
     name: o.name, label: o.label, background: o.background, resetLabel: o.resetLabel || '换一颗',
+    category: o.category, tags: o.tags,
     help: o.help,
     bag: o.bag ?? !!o.twistWrap, twistWrap: o.twistWrap,
     labelAtBottom: o.labelAtBottom ?? (!!o.bag || !!o.twistWrap),

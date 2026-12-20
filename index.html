@@ -24,7 +24,8 @@
       <button id="skelBtn" type="button" aria-pressed="true">骨架 开</button>
       <button id="soundBtn" type="button" aria-pressed="true">声音 开</button>
       <button id="hapBtn" type="button" aria-pressed="true" hidden>震动 开</button>
-      <select id="toySel" aria-label="选一种捏捏"></select>
+      <select id="toySel" aria-label="选一种捏捏" hidden></select>
+      <button id="pickBtn" type="button" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false">选一种</button>
       <button id="resetBtn" type="button">换一颗</button>
     </div>
   </header>
@@ -50,6 +51,24 @@
     <p class="msg" id="msg" role="status"></p>
   </section>
   <p class="fail" id="fail" hidden>3D 场景未能启动。请完整解压项目，用启动脚本打开，并确认浏览器已启用图形加速。</p>
+  <div class="picker" id="picker" hidden>
+    <div class="picker-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <div class="picker-head">
+        <div>
+          <h2 id="pickerTitle">选一种捏捏</h2>
+          <p class="picker-sub" id="pickerSub"></p>
+        </div>
+        <button id="pickerClose" type="button" aria-label="关闭选款">×</button>
+      </div>
+      <label class="picker-search-wrap">
+        <span class="sr-only">搜索捏捏</span>
+        <input id="pickerSearch" type="search" placeholder="搜索名字，比如：兔、草莓、柠檬…" autocomplete="off">
+      </label>
+      <div class="picker-cats" id="pickerCats" role="tablist" aria-label="分类"></div>
+      <div class="picker-list" id="pickerList"></div>
+      <p class="picker-empty" id="pickerEmpty" hidden>没有找到匹配的捏捏。</p>
+    </div>
+  </div>
 </div>
 <label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
 
@@ -96,6 +115,8 @@ setTimeout(function(){if(!window.__cuipiReady){var f=document.getElementById('fa
 <script src="src/toys/osmanthus/audio.js"></script>
 <script src="src/toys/osmanthus/table.js"></script>
 <script src="src/toys/chibi.js"></script>
+<script src="src/toys/chibi-library-data.js"></script>
+<script src="src/toys/chibi-library.js"></script>
 <script src="src/toys/catalog.js"></script>
 
 <script src="config.js"></script>
